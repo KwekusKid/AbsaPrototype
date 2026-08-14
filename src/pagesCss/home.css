@@ -1,0 +1,501 @@
+/* ── Home Page ── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+.ms-page {
+  min-height: 100vh;
+  background: black;
+  font-family: 'Syne', sans-serif;
+  color: #e2e2f0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  
+}
+
+/* ─────────────────────────────────────────
+   Hero Section
+───────────────────────────────────────── */
+.ms-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  
+  
+  min-height: 100vh;
+  padding: 0 60px;
+  gap: 48px;
+  box-sizing: border-box;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ms-hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 540px;
+}
+
+.ms-hero-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+  margin: 0;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.ms-hero-title {
+  font-size: clamp(36px, 5vw, 62px);
+  font-weight: 800;
+  color: white;
+  margin: 0;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-family: 'Syne', sans-serif;
+}
+
+.ms-hero-brand {
+  color: red;
+}
+
+.ms-hero-body {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.4);
+  line-height: 1.7;
+  margin: 0;
+  max-width: 420px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.ms-hero-btn {
+  align-self: flex-start;
+  padding: 13px 28px;
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: background 0.2s, box-shadow 0.2s;
+  margin-top: 8px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.ms-hero-btn:hover {
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.ms-hero-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.ms-hero-img {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+/* ─────────────────────────────────────────
+   Dashboard Section
+───────────────────────────────────────── */
+.ms-dashboard-section {
+  padding: 28px 32px 40px;
+  box-sizing: border-box;
+}
+
+/* ── Page title (inside dashboard section) ── */
+.ms-page-title {
+  margin-bottom: 20px;
+}
+
+.ms-greeting {
+  font-size: 30px;
+  font-weight: 800;
+  color: #f0f0ff;
+  margin: 0 0 4px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.ms-subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #fdfdff94;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ── Main grid ── */
+.ms-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0;
+  border: 1px solid white;
+  border-radius: 4px;
+  overflow: hidden;
+  min-height: 72vh;
+}
+
+.ms-left-col {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid white;
+}
+
+.ms-panel {
+  padding: 24px 26px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.ms-panel-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: white;
+  font-family: 'JetBrains Mono', monospace;
+  margin: 0 0 18px;
+}
+
+.ms-milestones {
+  flex: 1;
+  border-bottom: 1px solid white;
+}
+
+.ms-milestone-item {
+  padding: 14px 0;
+  border-bottom: 1px solid white;
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.ms-milestone-item:last-child {
+  border-bottom: none;
+}
+
+@keyframes riseUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ms-milestone-item.ms-rise {
+  animation: riseUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ms-milestone-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c8c8e8;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.ms-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ms-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.04em;
+}
+
+.ms-tag-track {
+  background: rgba(99, 102, 241, 0.14);
+  color: #818cf8;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.ms-tag-year {
+  background: rgba(34, 211, 238, 0.1);
+  color: #67e8f9;
+  border: 1px solid rgba(34, 211, 238, 0.18);
+}
+
+.ms-debts {
+  flex-shrink: 0;
+}
+
+.ms-debts-inner {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.ms-debts-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ms-debt-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ms-debt-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.ms-debt-name {
+  font-size: 13px;
+  color: #b0b0cc;
+  font-weight: 500;
+}
+
+.ms-debt-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #4a4a6a;
+}
+
+.ms-debt-amounts {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: #3a3a5a;
+}
+
+.ms-debts-chart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ms-pie-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ms-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ms-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ms-legend-label {
+  font-size: 10px;
+  color: #5a5a7a;
+  font-family: 'JetBrains Mono', monospace;
+  white-space: nowrap;
+}
+
+.ms-income {
+  border-right: 1px solid white;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.ms-fixed {
+  display: flex;
+  flex-direction: column;
+}
+
+.ms-history-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ms-history-item:last-child {
+  border-bottom: none;
+}
+
+.ms-history-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.ms-history-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f8f8ff;
+}
+
+.ms-history-type {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: #8b8bc9;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ms-history-desc {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.ms-history-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: #6f6f8e;
+}
+
+.ms-stat-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid white;
+}
+
+.ms-big-number {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #f0f0ff;
+  line-height: 1;
+  font-family: 'Syne', sans-serif;
+}
+
+.ms-stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: #4a4a6a;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ms-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1;
+}
+
+.ms-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ms-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.ms-bar-label {
+  font-size: 12px;
+  color: #9090b0;
+  font-weight: 500;
+}
+
+.ms-bar-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #4a4a6a;
+}
+
+.ms-bar-track {
+  height: 4px;
+  background: #1a1a2e;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.ms-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ms-bar-amount {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: #3a3a5a;
+}
+
+.ms-panel-link {
+  display: inline-block;
+  margin-top: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.673);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transition: color 0.2s;
+}
+
+.ms-panel-link:hover {
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ms-empty {
+  font-size: 12px;
+  color: #2e2e4a;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ─────────────────────────────────────────
+   Responsive
+───────────────────────────────────────── */
+@media (max-width: 900px) {
+  .ms-hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .ms-hero-left {
+    align-items: center;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .ms-hero-btn {
+    align-self: center;    /* button centers instead of stretching */
+  }
+
+  .ms-dashboard-section {
+    align-items: center;
+    text-align: center;
+  }
+
+  .ms-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+}

@@ -1,0 +1,712 @@
+.simulation-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 0 0 48px;
+  color: white;
+  background: black;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-width: 100vw; 
+}
+
+/* ── Hero: 50/50 split banner ─────────────────────────────────────────────── */
+.sim-hero {
+  display: flex;
+  align-items: stretch;
+  min-height: 400px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sim-hero-left,
+.sim-hero-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 52px 48px;
+}
+
+.sim-hero-left {
+  background: #000;
+}
+
+.sim-hero-right {
+  background: #000;
+}
+
+.sim-hero-left-inner,
+.sim-hero-right-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Define the raise-up animation */
+@keyframes raiseUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Apply animation to sim-hero children */
+.sim-hero-right-inner,
+.sim-hero-left-inner {
+  opacity: 0; /* start hidden */
+  animation: raiseUp 0.6s ease forwards;
+}
+
+/* Right side animates first */
+.sim-hero-right-inner {
+  animation-delay: 0.2s;
+}
+
+/* Left side animates after right */
+.sim-hero-left-inner {
+  animation-delay: 0.6s;
+}
+
+
+.sim-hero-divider {
+  width: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+}
+
+/* Banner left content */
+.sim-banner-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sim-banner-icon {
+  width: 32px;
+  height: 32px;
+  fill: white;
+  flex-shrink: 0;
+}
+
+.sim-banner-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.sim-banner-desc {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.7;
+}
+
+.sim-banner-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sim-banner-pill {
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sim-hero-cta {
+  align-self: flex-start;
+  padding: 11px 20px;
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+
+.sim-hero-cta:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* Recommended card (right side of hero) */
+.sim-hero-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* ── Section wrapper ──────────────────────────────────────────────────────── */
+.sim-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 24px;
+}
+
+/* ── Centered section title with flanking rules ───────────────────────────── */
+.sim-section-title-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+.sim-section-rule {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.sim-section-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: white;
+  white-space: nowrap;
+}
+
+/* ── Recommended card ─────────────────────────────────────────────────────── */
+.recommended-card {
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 22px;
+  color: white;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.recommended-card:hover {
+  border-color: white;
+  background: white;
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.1);
+}
+
+.recommended-card:hover h3,
+.recommended-card:hover .recommended-subheading,
+.recommended-card:hover .recommended-description {
+  color: black;
+}
+
+.recommended-card:hover .tag {
+  background: transparent;
+  border-color: rgba(0, 0, 0, 0.25);
+  color: black;
+}
+
+.recommended-card:hover .edit-tags-btn {
+  border-color: rgba(0, 0, 0, 0.3);
+  color: black;
+}
+
+.recommended-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recommended-card h3 {
+  font-size: 18px;
+  margin: 0;
+  font-weight: 600;
+  color: white;
+  transition: color 0.2s;
+}
+
+.recommended-subheading {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  margin: 0;
+  font-style: italic;
+  transition: color 0.2s;
+}
+
+.recommended-description {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0 0 8px 0;
+  line-height: 1.6;
+  transition: color 0.2s;
+}
+
+/* Tags */
+.tags-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.tags-container {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 11px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.tag-remove {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 0;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.tag-remove:hover {
+  opacity: 1;
+}
+
+.edit-tags-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 11px;
+  color: white;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.edit-tags-btn:hover {
+  background: white;
+  border-color: white;
+  color: black;
+}
+
+.add-tag-section {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.add-tag-section input {
+  flex: 1;
+  max-width: 180px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  background: transparent;
+  color: white;
+  font-size: 12px;
+  transition: border-color 0.2s;
+}
+
+.add-tag-section input:focus {
+  outline: none;
+  border-color: white;
+}
+
+.add-tag-section input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.add-tag-section button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  padding: 7px 14px;
+  font-size: 12px;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.add-tag-section button:hover {
+  background: white;
+  border-color: white;
+  color: black;
+}
+
+/* ── Priority selector ────────────────────────────────────────────────────── */
+.priority-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.priority-selector label {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+}
+
+.priority-dropdown {
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  font-size: 13px;
+  background: #000;
+  color: white;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.priority-dropdown option {
+  background: #000;
+  color: white;
+}
+
+.priority-dropdown:hover,
+.priority-dropdown:focus {
+  border-color: white;
+  outline: none;
+}
+
+/* ── Simulations grid: 3 × 2 ─────────────────────────────────────────────── */
+.simulations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.simulation-card {
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 18px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.simulation-card:hover {
+  border-color: white;
+  background: white;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.08);
+}
+
+.simulation-card:hover h4,
+.simulation-card:hover .sim-description,
+.simulation-card:hover .sim-type {
+  color: black;
+  opacity: 1;
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Icon + title row */
+.sim-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sim-card-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: white;
+  transition: color 0.2s;
+}
+
+.simulation-card:hover .sim-card-icon-wrap {
+  color: black;
+}
+
+.sim-card-icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* react-icons sizing */
+.sim-card-icon-wrap svg {
+  width: 18px;
+  height: 18px;
+}
+
+.simulation-card h4 {
+  font-size: 14px;
+  color: white;
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: color 0.2s;
+}
+
+.sim-description {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 0;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s;
+  flex: 1;
+}
+
+.sim-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sim-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.sim-type {
+  display: inline-block;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.sim-mini-badge {
+  display: inline-block;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+/* ── History filters ──────────────────────────────────────────────────────── */
+.history-filters {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+}
+
+.clear-history-btn {
+  margin-left: auto;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.clear-history-btn:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: white;
+}
+
+/* ── History list ─────────────────────────────────────────────────────────── */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.history-card:hover {
+  border-color: white;
+  background: white;
+}
+
+.history-card:hover h4,
+.history-card:hover .history-description,
+.history-card:hover .history-date,
+.history-card:hover .history-type,
+.history-card:hover .history-priority {
+  color: black;
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.history-content h4 {
+  font-size: 14px;
+  color: white;
+  margin: 0 0 4px 0;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.history-description {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 0;
+  transition: color 0.2s;
+}
+
+.history-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: 16px;
+  flex-shrink: 0;
+}
+
+.history-date {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.history-type {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.history-priority {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.history-empty {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.35);
+  padding: 32px 0;
+  text-align: center;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .simulations-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .sim-hero {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .sim-hero-divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .sim-hero-left,
+  .sim-hero-right {
+    padding: 36px 24px;
+  }
+
+  .sim-hero-left-inner,
+  .sim-hero-right-inner {
+    max-width: 100%;
+  }
+
+  .simulations-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .history-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-left: 0;
+    margin-top: 10px;
+  }
+
+  .history-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .priority-selector {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .history-filters {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .clear-history-btn {
+    margin-left: 0;
+  }
+}
